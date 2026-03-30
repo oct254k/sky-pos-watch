@@ -1,7 +1,7 @@
 'use client'
 
 import Link from 'next/link'
-import { ArrowUpRight, ArrowDownRight, Minus, TrendingUp, TrendingDown, AlertCircle, WifiOff } from 'lucide-react'
+import { ArrowUpRight, ArrowDownRight, Minus, Search, FileQuestion, AlertCircle, WifiOff } from 'lucide-react'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import { Button } from '@/components/ui/button'
 import { Badge } from '@/components/ui/badge'
@@ -115,7 +115,7 @@ export default function DashboardPage() {
           <Card className="cursor-pointer transition-shadow hover:shadow-md border-l-4 border-l-amber-500">
             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
               <CardTitle className="text-sm font-medium">검토중</CardTitle>
-              <TrendingDown className="h-4 w-4 text-amber-500" />
+              <Search className="h-4 w-4 text-amber-500" />
             </CardHeader>
             <CardContent>
               <div className="text-2xl font-bold">{summary.reviewCount}건</div>
@@ -146,7 +146,7 @@ export default function DashboardPage() {
           <Card className="cursor-pointer transition-shadow hover:shadow-md border-l-4 border-l-blue-500">
             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
               <CardTitle className="text-sm font-medium">미대사 건</CardTitle>
-              <TrendingUp className="h-4 w-4 text-blue-500" />
+              <FileQuestion className="h-4 w-4 text-blue-500" />
             </CardHeader>
             <CardContent>
               <div className="text-2xl font-bold">{summary.unreconciledCount}건</div>
