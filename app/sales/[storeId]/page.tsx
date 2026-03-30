@@ -55,6 +55,10 @@ const chartConfig: ChartConfig = {
     label: 'VAN/PG 합산',
     color: 'var(--chart-2)',
   },
+  posAmount: {
+    label: 'POS 마감',
+    color: 'var(--chart-3)',
+  },
   passengers: {
     label: '탑승객 수',
     color: 'var(--chart-4)',
@@ -239,7 +243,7 @@ export default function SalesDetailPage({ params }: SalesDetailPageProps) {
         <CardHeader className="flex flex-row items-center justify-between">
           <div>
             <CardTitle>기간별 매출 그래프</CardTitle>
-            <CardDescription>급등/급락 구간 하이라이트</CardDescription>
+            <CardDescription>매출 신고 · VAN/PG · POS 마감 3개 레이어 비교 (급등/급락 구간 하이라이트)</CardDescription>
           </div>
           <ToggleGroup type="single" value={chartPeriod} onValueChange={(v) => v && setChartPeriod(v)} size="sm">
             <ToggleGroupItem value="1week">1주</ToggleGroupItem>
@@ -275,13 +279,22 @@ export default function SalesDetailPage({ params }: SalesDetailPageProps) {
                 strokeWidth={2}
                 dot={false}
               />
-              <Line 
-                type="monotone" 
-                dataKey="reportedAmount" 
-                stroke="var(--color-reportedAmount)" 
+              <Line
+                type="monotone"
+                dataKey="reportedAmount"
+                stroke="var(--color-reportedAmount)"
                 strokeWidth={2}
                 strokeDasharray="5 5"
                 dot={false}
+              />
+              <Line
+                type="monotone"
+                dataKey="posAmount"
+                stroke="var(--color-posAmount)"
+                strokeWidth={2}
+                strokeDasharray="3 3"
+                dot={false}
+                connectNulls={false}
               />
             </LineChart>
           </ChartContainer>
@@ -324,6 +337,10 @@ export default function SalesDetailPage({ params }: SalesDetailPageProps) {
             <div className="flex items-center gap-2">
               <div className="h-0.5 w-6 bg-chart-2" />
               <span className="text-muted-foreground">VAN/PG 합산</span>
+            </div>
+            <div className="flex items-center gap-2">
+              <div className="h-0.5 w-6 bg-chart-3 opacity-60" />
+              <span className="text-muted-foreground">POS 마감 ({store.posType === 'TYPE-A' ? '자동전송' : store.posType === 'TYPE-B' ? '일수동' : '월일괄'})</span>
             </div>
             <div className="flex items-center gap-2">
               <div className="h-3 w-6 bg-red-100 rounded" />

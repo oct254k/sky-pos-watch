@@ -228,15 +228,15 @@ export const stores: Store[] = [
 ]
 
 export const salesReports: SalesReport[] = [
-  // 스카이커피 (정상: VAN/PG ≈ 매출신고의 75%)
-  { id: 'SR001', storeId: 'S001', storeName: '스카이커피', date: '2026-03-27', reportedAmount: 1200000, vanPgAmount: 906000, posAmount: 904000, difference: 294000, differenceRate: 24.5, judgment: '정상' },
-  { id: 'SR002', storeId: 'S001', storeName: '스카이커피', date: '2026-03-26', reportedAmount: 1150000, vanPgAmount: 862000, posAmount: 860000, difference: 288000, differenceRate: 25.0, judgment: '정상' },
+  // 스카이커피 (정상: POS ≈ 매출신고, VAN/PG ≈ 매출신고의 75%)
+  { id: 'SR001', storeId: 'S001', storeName: '스카이커피', date: '2026-03-27', reportedAmount: 1200000, vanPgAmount: 906000, posAmount: 1176000, difference: 294000, differenceRate: 24.5, judgment: '정상' },
+  { id: 'SR002', storeId: 'S001', storeName: '스카이커피', date: '2026-03-26', reportedAmount: 1150000, vanPgAmount: 862000, posAmount: 1127000, difference: 288000, differenceRate: 25.0, judgment: '정상' },
   { id: 'SR003', storeId: 'S001', storeName: '스카이커피', date: '2026-03-25', reportedAmount: 850000, vanPgAmount: 1300000, posAmount: 1295000, difference: -450000, differenceRate: -34.6, judgment: '의심', judgmentReason: 'VAN/PG 금액이 매출신고 대비 152.9%로 과다 — 매출 과소 신고 의심' },
-  { id: 'SR004', storeId: 'S001', storeName: '스카이커피', date: '2026-03-24', reportedAmount: 1100000, vanPgAmount: 821000, posAmount: 819000, difference: 279000, differenceRate: 25.4, judgment: '정상' },
+  { id: 'SR004', storeId: 'S001', storeName: '스카이커피', date: '2026-03-24', reportedAmount: 1100000, vanPgAmount: 821000, posAmount: 1078000, difference: 279000, differenceRate: 25.4, judgment: '정상' },
 
-  // 에어마트 (정상: VAN/PG ≈ 매출신고의 75%)
-  { id: 'SR005', storeId: 'S003', storeName: '에어마트', date: '2026-03-27', reportedAmount: 3500000, vanPgAmount: 2635000, posAmount: 2630000, difference: 865000, differenceRate: 24.7, judgment: '정상' },
-  { id: 'SR006', storeId: 'S003', storeName: '에어마트', date: '2026-03-26', reportedAmount: 3200000, vanPgAmount: 2384000, posAmount: 2380000, difference: 816000, differenceRate: 25.5, judgment: '정상' },
+  // 에어마트 (정상: POS ≈ 매출신고, VAN/PG ≈ 매출신고의 75%)
+  { id: 'SR005', storeId: 'S003', storeName: '에어마트', date: '2026-03-27', reportedAmount: 3500000, vanPgAmount: 2635000, posAmount: 3430000, difference: 865000, differenceRate: 24.7, judgment: '정상' },
+  { id: 'SR006', storeId: 'S003', storeName: '에어마트', date: '2026-03-26', reportedAmount: 3200000, vanPgAmount: 2384000, posAmount: 3136000, difference: 816000, differenceRate: 25.5, judgment: '정상' },
 
   // 클라우드식당 (의심: VAN/PG가 매출신고보다 훨씬 큼 — 매출 과소 신고)
   { id: 'SR007', storeId: 'S004', storeName: '클라우드식당', date: '2026-03-27', reportedAmount: 800000, vanPgAmount: 1125000, posAmount: null, difference: -325000, differenceRate: -40.6, judgment: '의심', judgmentReason: 'VAN/PG(카드 75%)만으로도 매출신고를 초과. 심각한 과소 신고 의심.' },
@@ -245,18 +245,18 @@ export const salesReports: SalesReport[] = [
   { id: 'SR010', storeId: 'S004', storeName: '클라우드식당', date: '2026-03-24', reportedAmount: 1050000, vanPgAmount: 791000, posAmount: null, difference: 259000, differenceRate: 24.7, judgment: '정상' },
   { id: 'SR011', storeId: 'S004', storeName: '클라우드식당', date: '2026-03-23', reportedAmount: 950000, vanPgAmount: 1050000, posAmount: null, difference: -100000, differenceRate: -10.5, judgment: '검토중' },
 
-  // 공항서점 (정상: VAN/PG ≈ 매출신고의 75%)
-  { id: 'SR012', storeId: 'S002', storeName: '공항서점', date: '2026-03-27', reportedAmount: 2100000, vanPgAmount: 1575000, posAmount: 1571000, difference: 525000, differenceRate: 25.0, judgment: '정상' },
-  { id: 'SR013', storeId: 'S002', storeName: '공항서점', date: '2026-03-26', reportedAmount: 1950000, vanPgAmount: 1470000, posAmount: 1466000, difference: 480000, differenceRate: 24.6, judgment: '정상' },
+  // 공항서점 (정상: POS ≈ 매출신고, VAN/PG ≈ 매출신고의 75%)
+  { id: 'SR012', storeId: 'S002', storeName: '공항서점', date: '2026-03-27', reportedAmount: 2100000, vanPgAmount: 1575000, posAmount: 2058000, difference: 525000, differenceRate: 25.0, judgment: '정상' },
+  { id: 'SR013', storeId: 'S002', storeName: '공항서점', date: '2026-03-26', reportedAmount: 1950000, vanPgAmount: 1470000, posAmount: 1911000, difference: 480000, differenceRate: 24.6, judgment: '정상' },
 
   // 플라이트라운지 (검토중: VAN/PG가 매출신고보다 큼)
   { id: 'SR014', storeId: 'S006', storeName: '플라이트라운지', date: '2026-03-27', reportedAmount: 1000000, vanPgAmount: 1350000, posAmount: null, difference: -350000, differenceRate: -35.0, judgment: '검토중' },
 
   // 스카이패션 (검토중: 매출신고가 VAN/PG 대비 비정상적으로 높음 — 매출 부풀리기 의심)
-  { id: 'SR015', storeId: 'S007', storeName: '스카이패션', date: '2026-03-27', reportedAmount: 2500000, vanPgAmount: 1200000, posAmount: 1195000, difference: 1300000, differenceRate: 52.0, judgment: '검토중' },
+  { id: 'SR015', storeId: 'S007', storeName: '스카이패션', date: '2026-03-27', reportedAmount: 2500000, vanPgAmount: 1200000, posAmount: 1580000, difference: 1300000, differenceRate: 52.0, judgment: '검토중' },
 
-  // 에어포트델리 (정상: VAN/PG ≈ 매출신고의 75%)
-  { id: 'SR016', storeId: 'S008', storeName: '에어포트델리', date: '2026-03-27', reportedAmount: 1800000, vanPgAmount: 1348000, posAmount: 1345000, difference: 452000, differenceRate: 25.1, judgment: '정상' },
+  // 에어포트델리 (정상: POS ≈ 매출신고, VAN/PG ≈ 매출신고의 75%)
+  { id: 'SR016', storeId: 'S008', storeName: '에어포트델리', date: '2026-03-27', reportedAmount: 1800000, vanPgAmount: 1348000, posAmount: 1764000, difference: 452000, differenceRate: 25.1, judgment: '정상' },
 ]
 
 export const anomalies: Anomaly[] = [
@@ -270,13 +270,42 @@ export const anomalies: Anomaly[] = [
 ]
 
 export const reconciliations: Reconciliation[] = [
-  { storeId: 'S001', storeName: '스카이커피', posType: 'TYPE-A', date: '2026-03-27', vanPgAmount: 906000, posAmount: 904000, difference: 2000, status: '완료' },
-  { storeId: 'S002', storeName: '공항서점', posType: 'TYPE-B', date: '2026-03-27', vanPgAmount: 1575000, posAmount: 1571000, difference: 4000, status: '완료' },
-  { storeId: 'S003', storeName: '에어마트', posType: 'TYPE-A', date: '2026-03-27', vanPgAmount: 2635000, posAmount: 2630000, difference: 5000, status: '완료' },
+  // 2026-03-27
+  { storeId: 'S001', storeName: '스카이커피', posType: 'TYPE-A', date: '2026-03-27', vanPgAmount: 906000, posAmount: 1176000, difference: 270000, status: '완료' },
+  { storeId: 'S002', storeName: '공항서점', posType: 'TYPE-B', date: '2026-03-27', vanPgAmount: 1575000, posAmount: 2058000, difference: 483000, status: '완료' },
+  { storeId: 'S003', storeName: '에어마트', posType: 'TYPE-A', date: '2026-03-27', vanPgAmount: 2635000, posAmount: 3430000, difference: 795000, status: '완료' },
   { storeId: 'S004', storeName: '클라우드식당', posType: 'TYPE-C', date: '2026-03-27', vanPgAmount: 1125000, posAmount: null, difference: null, status: '미수신' },
   { storeId: 'S006', storeName: '플라이트라운지', posType: 'TYPE-A', date: '2026-03-27', vanPgAmount: 1350000, posAmount: null, difference: null, status: '미수신' },
-  { storeId: 'S007', storeName: '스카이패션', posType: 'TYPE-B', date: '2026-03-27', vanPgAmount: 1200000, posAmount: 1195000, difference: 5000, status: '완료' },
-  { storeId: 'S008', storeName: '에어포트델리', posType: 'TYPE-A', date: '2026-03-27', vanPgAmount: 1348000, posAmount: 1345000, difference: 3000, status: '완료' },
+  { storeId: 'S007', storeName: '스카이패션', posType: 'TYPE-B', date: '2026-03-27', vanPgAmount: 1200000, posAmount: 1580000, difference: 380000, status: '완료' },
+  { storeId: 'S008', storeName: '에어포트델리', posType: 'TYPE-A', date: '2026-03-27', vanPgAmount: 1348000, posAmount: 1764000, difference: 416000, status: '완료' },
+  // 2026-03-26
+  { storeId: 'S001', storeName: '스카이커피', posType: 'TYPE-A', date: '2026-03-26', vanPgAmount: 862000, posAmount: 1127000, difference: 265000, status: '완료' },
+  { storeId: 'S002', storeName: '공항서점', posType: 'TYPE-B', date: '2026-03-26', vanPgAmount: 1470000, posAmount: 1911000, difference: 441000, status: '완료' },
+  { storeId: 'S003', storeName: '에어마트', posType: 'TYPE-A', date: '2026-03-26', vanPgAmount: 2384000, posAmount: 3136000, difference: 752000, status: '완료' },
+  { storeId: 'S004', storeName: '클라우드식당', posType: 'TYPE-C', date: '2026-03-26', vanPgAmount: 1065000, posAmount: null, difference: null, status: '미수신' },
+  { storeId: 'S006', storeName: '플라이트라운지', posType: 'TYPE-A', date: '2026-03-26', vanPgAmount: 1280000, posAmount: null, difference: null, status: '미수신' },
+  { storeId: 'S007', storeName: '스카이패션', posType: 'TYPE-B', date: '2026-03-26', vanPgAmount: 1150000, posAmount: 1520000, difference: 370000, status: '오차', reason: '할인 프로모션 적용 차이' },
+  { storeId: 'S008', storeName: '에어포트델리', posType: 'TYPE-A', date: '2026-03-26', vanPgAmount: 1310000, posAmount: 1720000, difference: 410000, status: '완료' },
+  // 2026-03-25
+  { storeId: 'S001', storeName: '스카이커피', posType: 'TYPE-A', date: '2026-03-25', vanPgAmount: 975000, posAmount: 1295000, difference: 320000, status: '오차', reason: '부분결제(현금+카드) 정산 차이' },
+  { storeId: 'S002', storeName: '공항서점', posType: 'TYPE-B', date: '2026-03-25', vanPgAmount: 1520000, posAmount: 1980000, difference: 460000, status: '완료' },
+  { storeId: 'S003', storeName: '에어마트', posType: 'TYPE-A', date: '2026-03-25', vanPgAmount: 2510000, posAmount: 3280000, difference: 770000, status: '완료' },
+  { storeId: 'S006', storeName: '플라이트라운지', posType: 'TYPE-A', date: '2026-03-25', vanPgAmount: 1200000, posAmount: null, difference: null, status: '미수신' },
+  { storeId: 'S007', storeName: '스카이패션', posType: 'TYPE-B', date: '2026-03-25', vanPgAmount: 1180000, posAmount: 1550000, difference: 370000, status: '완료' },
+  { storeId: 'S008', storeName: '에어포트델리', posType: 'TYPE-A', date: '2026-03-25', vanPgAmount: 1290000, posAmount: 1695000, difference: 405000, status: '완료' },
+  // 2026-03-24
+  { storeId: 'S001', storeName: '스카이커피', posType: 'TYPE-A', date: '2026-03-24', vanPgAmount: 821000, posAmount: 1078000, difference: 257000, status: '완료' },
+  { storeId: 'S002', storeName: '공항서점', posType: 'TYPE-B', date: '2026-03-24', vanPgAmount: 1490000, posAmount: 1945000, difference: 455000, status: '완료' },
+  { storeId: 'S003', storeName: '에어마트', posType: 'TYPE-A', date: '2026-03-24', vanPgAmount: 2450000, posAmount: 3200000, difference: 750000, status: '오차', reason: '달러 결제 환율 차이' },
+  { storeId: 'S007', storeName: '스카이패션', posType: 'TYPE-B', date: '2026-03-24', vanPgAmount: 1100000, posAmount: 1480000, difference: 380000, status: '완료' },
+  { storeId: 'S008', storeName: '에어포트델리', posType: 'TYPE-A', date: '2026-03-24', vanPgAmount: 1260000, posAmount: 1650000, difference: 390000, status: '완료' },
+  // 2026-03-23
+  { storeId: 'S001', storeName: '스카이커피', posType: 'TYPE-A', date: '2026-03-23', vanPgAmount: 790000, posAmount: 1040000, difference: 250000, status: '완료' },
+  { storeId: 'S002', storeName: '공항서점', posType: 'TYPE-B', date: '2026-03-23', vanPgAmount: 1430000, posAmount: 1870000, difference: 440000, status: '완료' },
+  { storeId: 'S003', storeName: '에어마트', posType: 'TYPE-A', date: '2026-03-23', vanPgAmount: 2380000, posAmount: 3100000, difference: 720000, status: '완료' },
+  { storeId: 'S004', storeName: '클라우드식당', posType: 'TYPE-C', date: '2026-03-23', vanPgAmount: 1050000, posAmount: null, difference: null, status: '미수신' },
+  { storeId: 'S007', storeName: '스카이패션', posType: 'TYPE-B', date: '2026-03-23', vanPgAmount: 1080000, posAmount: 1420000, difference: 340000, status: '오차', reason: '면세 결제 POS 미반영' },
+  { storeId: 'S008', storeName: '에어포트델리', posType: 'TYPE-A', date: '2026-03-23', vanPgAmount: 1240000, posAmount: 1620000, difference: 380000, status: '완료' },
 ]
 
 export const externalData: ExternalData[] = [
@@ -358,6 +387,14 @@ export function getStatusColor(status: StoreStatus): string {
   }
 }
 
+export function getPosTypeLabel(posType: POSType): string {
+  switch (posType) {
+    case 'TYPE-A': return 'TYPE-A (자동전송)'
+    case 'TYPE-B': return 'TYPE-B (일수동)'
+    case 'TYPE-C': return 'TYPE-C (월일괄)'
+  }
+}
+
 export function getReconciliationStatusColor(status: ReconciliationStatus): string {
   switch (status) {
     case '완료':
@@ -399,7 +436,7 @@ export function generateChartData(storeId?: string, days: number = 30) {
       displayDate: `${date.getMonth() + 1}/${date.getDate()}`,
       reportedAmount,
       vanPgAmount,
-      posAmount: storeId === 'S004' ? null : Math.round(vanPgAmount * 0.998),
+      posAmount: storeId === 'S004' ? null : Math.round(reportedAmount * (0.96 + Math.random() * 0.04)),
     })
   }
 

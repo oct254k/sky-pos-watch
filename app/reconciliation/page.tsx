@@ -28,6 +28,7 @@ import {
   stores,
   reconciliations,
   getReconciliationStatusColor,
+  getPosTypeLabel,
   formatCurrency,
   formatDifference,
   type ReconciliationStatus,
@@ -50,13 +51,14 @@ export default function ReconciliationPage() {
   const [statusFilter, setStatusFilter] = useState<'전체' | ReconciliationStatus>('전체')
 
   const typeABReconciliations = useMemo(() => {
-    return reconciliations.filter(r => r.posType === 'TYPE-A' || r.posType === 'TYPE-B')
+    return reconciliations
+      .filter(r => (r.posType === 'TYPE-A' || r.posType === 'TYPE-B') && r.date === selectedDate)
       .filter(r => statusFilter === '전체' || r.status === statusFilter)
-  }, [statusFilter])
+  }, [statusFilter, selectedDate])
 
   const typeCReconciliations = useMemo(() => {
-    return reconciliations.filter(r => r.posType === 'TYPE-C')
-  }, [])
+    return reconciliations.filter(r => r.posType === 'TYPE-C' && r.date === selectedDate)
+  }, [selectedDate])
 
   const posAlarmStores = useMemo(() => {
     return stores.filter(s => {
@@ -66,7 +68,7 @@ export default function ReconciliationPage() {
   }, [])
 
   const exceptionCases = useMemo(() => {
-    return reconciliations.filter(r => r.status === '오차')
+    return reconciliations.filter(r => r.status === '오차').sort((a, b) => b.date.localeCompare(a.date))
   }, [])
 
   const countByStatus = {
@@ -182,7 +184,7 @@ export default function ReconciliationPage() {
                           </Link>
                         </TableCell>
                         <TableCell>
-                          <Badge variant="outline">{rec.posType}</Badge>
+                          <Badge variant="outline">{getPosTypeLabel(rec.posType)}</Badge>
                         </TableCell>
                         <TableCell className="text-right font-mono">
                           {formatCurrency(rec.vanPgAmount)}
@@ -284,7 +286,7 @@ export default function ReconciliationPage() {
                           </Link>
                         </TableCell>
                         <TableCell>
-                          <Badge variant="outline">{rec.posType}</Badge>
+                          <Badge variant="outline">{getPosTypeLabel(rec.posType)}</Badge>
                         </TableCell>
                         <TableCell className="text-right font-mono">
                           {formatCurrency(rec.vanPgAmount)}
@@ -344,7 +346,7 @@ export default function ReconciliationPage() {
                               </Link>
                             </TableCell>
                             <TableCell>
-                              <Badge variant="outline">{store.posType}</Badge>
+                              <Badge variant="outline">{getPosTypeLabel(store.posType)}</Badge>
                             </TableCell>
                             <TableCell>{store.lastPosReceived}</TableCell>
                             <TableCell className="text-red-600 font-medium">{daysSince}일</TableCell>

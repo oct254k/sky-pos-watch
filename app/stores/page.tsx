@@ -23,7 +23,7 @@ import {
   TableRow,
 } from '@/components/ui/table'
 
-import { stores, getStatusColor, type POSType, type StoreStatus, type ContractType } from '@/lib/data'
+import { stores, getStatusColor, getPosTypeLabel, type POSType, type StoreStatus, type ContractType } from '@/lib/data'
 
 const businessTypes = ['전체', '카페', '서적', '편의점', '음식점', '잡화', '의류']
 const posTypes: ('전체' | POSType)[] = ['전체', 'TYPE-A', 'TYPE-B', 'TYPE-C']
@@ -109,7 +109,7 @@ export default function StoresPage() {
                 </SelectTrigger>
                 <SelectContent>
                   {posTypes.map((type) => (
-                    <SelectItem key={type} value={type}>{type === '전체' ? 'POS타입 전체' : type}</SelectItem>
+                    <SelectItem key={type} value={type}>{type === '전체' ? 'POS타입 전체' : getPosTypeLabel(type)}</SelectItem>
                   ))}
                 </SelectContent>
               </Select>
@@ -184,7 +184,7 @@ export default function StoresPage() {
                     <TableCell className="text-muted-foreground">{store.location}</TableCell>
                     <TableCell>{store.contractType}</TableCell>
                     <TableCell>
-                      <Badge variant="outline">{store.posType}</Badge>
+                      <Badge variant="outline">{getPosTypeLabel(store.posType)}</Badge>
                     </TableCell>
                     <TableCell>
                       <Badge variant="secondary" className={getStatusColor(store.status)}>

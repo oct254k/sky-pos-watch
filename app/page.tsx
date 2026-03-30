@@ -297,13 +297,13 @@ export default function DashboardPage() {
                   strokeWidth={2}
                   dot={false}
                 />
-                <Line 
-                  type="monotone" 
-                  dataKey="posAmount" 
-                  stroke="var(--color-posAmount)" 
-                  strokeWidth={1}
+                <Line
+                  type="monotone"
+                  dataKey="posAmount"
+                  stroke="var(--color-posAmount)"
+                  strokeWidth={2}
                   dot={false}
-                  strokeOpacity={0.5}
+                  strokeDasharray="3 3"
                 />
               </LineChart>
             </ChartContainer>

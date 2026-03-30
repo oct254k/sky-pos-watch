@@ -31,6 +31,7 @@ import {
   formatDifference,
   formatRate,
   getDifferenceColor,
+  getPosTypeLabel,
   type JudgmentStatus,
   type POSType,
 } from '@/lib/data'
@@ -156,7 +157,7 @@ export default function SalesPage() {
                 </SelectTrigger>
                 <SelectContent>
                   {posTypes.map((type) => (
-                    <SelectItem key={type} value={type}>{type === '전체' ? 'POS타입 전체' : type}</SelectItem>
+                    <SelectItem key={type} value={type}>{type === '전체' ? 'POS타입 전체' : getPosTypeLabel(type)}</SelectItem>
                   ))}
                 </SelectContent>
               </Select>
